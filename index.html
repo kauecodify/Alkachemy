@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alkachemy — Infraestrutura Eletroquímica e Logística Reversa ESG</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+      font-size: 0.875rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text-main); }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 880px;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    p.lead {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin-bottom: 2rem;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-item span {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .card p {
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      background: var(--surface);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .product-block {
+      margin-top: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-block:first-of-type {
+      margin-top: 2rem;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .visual-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    figure {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    figcaption {
+      padding: 0.85rem 1rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .callout-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem 1.5rem;
+      list-style: none;
+      margin-top: 1rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+
+    .callout-list li strong {
+      font-family: var(--mono);
+      color: var(--accent);
+      margin-right: 0.35rem;
+    }
+
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .ops-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ops-card img {
+      width: 100%;
+      height: auto;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ops-body {
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    .ops-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      section { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>ALKACHEMY</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#contexto">Contexto</a></li>
+          <li><a href="#portfolio">Portfólio &amp; Peças</a></li>
+          <li><a href="#operacao">Funcionamento</a></li>
+          <li><a href="#subsistemas">Subsistemas</a></li>
+          <li><a href="#quimicas">Matriz Química</a></li>
+          <li><a href="#esg">ESG &amp; MRV</a></li>
+          <li><a href="#modelo">Modelo HaaS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="topo">
+      <span class="eyebrow">Laboratory of K // Engenharia Circular &amp; ESG</span>
+      <h1>Infraestrutura Universal de Rejuvenescimento Eletroquímico e Logística Reversa</h1>
+      <p class="lead">
+        Ecossistema corporativo e industrial de hardware com telemetria IoT e motor MRV, projetado para estender o ciclo de vida de pilhas primárias, realizar recarga multi-química universal e gerar métricas auditáveis de sustentabilidade em conformidade com a PNRS.
+      </p>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <strong>10 a 1.000</strong>
+          <span>Baias modulares escaláveis</span>
+        </div>
+        <div class="metric-item">
+          <strong>3 a 6 Ciclos</strong>
+          <span>Extensão de vida útil em alcalinas</span>
+        </div>
+        <div class="metric-item">
+          <strong>Até 1,8 ton/ano</strong>
+          <span>Resíduos perigosos evitados (Chemical 1000)</span>
+        </div>
+        <div class="metric-item">
+          <strong>100% Auditável</strong>
+          <span>Emissão automatizada MTR / SINIR e GRI</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contexto">
+      <span class="eyebrow">01 // Diagnóstico Operacional</span>
+      <h2>Contexto e Problema Endereçado</h2>
+      <p class="lead">
+        Organizações corporativas, hospitais e plantas industriais descartam pilhas quando estas ainda retêm entre 30% e 40% de carga residual, devido à queda de tensão abaixo do patamar exigido pelos equipamentos.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Ineficiência Financeira</h3>
+          <p>Despesa recorrente e elevada com a aquisição contínua de insumos descartáveis e substituição prematura de células recarregáveis.</p>
+        </div>
+        <div class="card">
+          <h3>Passivo Ambiental</h3>
+          <p>Risco crítico de contaminação do solo e recursos hídricos por metais pesados, compostos de lítio e eletrólitos alcalinos.</p>
+        </div>
+        <div class="card">
+          <h3>Gargalo de Governança</h3>
+          <p>Ausência de rastreabilidade gravimétrica auditável para cumprimento das metas da Política Nacional de Resíduos Sólidos (Lei nº 12.305/2010).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <span class="eyebrow">02 // Arquitetura de Hardware &amp; Diagramas</span>
+      <h2>Portfólio de Produtos e Referenciação de Componentes</h2>
+      <p class="lead">
+        Chassi transparente em acrílico e policarbonato de engenharia para inspeção visual contínua, combinando eletrônica de precisão e atuadores de triagem automatizada.
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Linha de Produto</th>
+              <th>Capacidade</th>
+              <th>Formatos Suportados</th>
+              <th>Configuração Física</th>
+              <th>Aplicação Recomendada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alkachemy Mini</strong></td>
+              <td>10 baias</td>
+              <td>AA, AAA, AAAA, 14500, CR123A + Coin Cell</td>
+              <td>Portátil em acrílico/alumínio com tampa articulada e USB-C</td>
+              <td>Equipes técnicas de campo e laboratórios</td>
+            </tr>
+            <tr>
+              <td><strong>Alkachemy Station</strong></td>
+              <td>32 a 48 baias</td>
+              <td>AA, AAA, C, D, 9V e células-botão</td>
+              <td>Estação de bancada corporativa com gaveta selada</td>
+              <td>Hospitais, TI, centros administrativos e almoxarifados</td>
+            </tr>
+            <tr>
+              <td><strong>Alkachemy Totem</strong></td>
+              <td>48 a 64 baias</td>
+              <td>AA, AAA, C, D, 9V, 18650 e células-botão</td>
+              <td>Totem de piso com painel vertical de indicadores KPI</td>
+              <td>Varejo, shopping centers, campus e órgãos públicos</td>
+            </tr>
+            <tr>
+              <td><strong>Alkachemy Chemical 1000</strong></td>
+              <td>1.000 baias modulares</td>
+              <td>Cobertura Universal (Cilíndricas, 9V, 12V e Coin Cells)</td>
+              <td>Rack Industrial 19" com 20 gavetas <em>hot-swap</em></td>
+              <td>Linhas de produção, centros logísticos e recicladoras</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Alkachemy Mini -->
+      <div class="product-block">
+        <div class="product-header">
+          <div>
+            <h3>Alkachemy Mini — Unidade Portátil de Campo</h3>
+            <p style="color: var(--text-muted); font-size: 0.9375rem;">10 baias multiformato com tampa articulada e telemetria USB-C/IoT.</p>
+          </div>
+          <span class="badge">10 BAIAS // PORTÁTIL</span>
+        </div>
+
+        <div class="visual-pair">
+          <figure>
+            <img src="assets/alkachemy-mini-diagrama.png" alt="Diagrama técnico Alkachemy Mini" />
+            <figcaption>Vista técnica de identificação de componentes — Alkachemy Mini.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/alkachemy-mini-operacao.png" alt="Alkachemy Mini em operação" />
+            <figcaption>Operação ativa: sintonia manual da curva de pulso assimétrico via encoder rotativo.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="callout-list">
+          <li><strong>[01]</strong> Tampa protetora articulada em acrílico cristal</li>
+          <li><strong>[02]</strong> 10 baias multiformato (AA / AAA / 14500)</li>
+          <li><strong>[03]</strong> Slot banhado a ouro para células-botão (CR2032/LR44)</li>
+          <li><strong>[04]</strong> Display telemétrico OLED de alta definição</li>
+          <li><strong>[05]</strong> Potenciômetro rotativo usinado em alumínio</li>
+          <li><strong>[06]</strong> Porta USB-C de alimentação e dados</li>
+          <li><strong>[07]</strong> Placa principal ESP32-S3 Dual-Core</li>
+        </ul>
+      </div>
+
+      <!-- Alkachemy Station -->
+      <div class="product-block">
+        <div class="product-header">
+          <div>
+            <h3>Alkachemy Station — Estação Corporativa de Bancada</h3>
+            <p style="color: var(--text-muted); font-size: 0.9375rem;">48 baias independentes com triagem eletromecânica e gaveta gravimétrica.</p>
+          </div>
+          <span class="badge">48 BAIAS // CORPORATIVO</span>
+        </div>
+
+        <div class="visual-pair">
+          <figure>
+            <img src="assets/alkachemy-station-diagrama.png" alt="Diagrama técnico Alkachemy Station" />
+            <figcaption>Referenciação estrutural dos subsistemas eletrônicos e mecânicos — Alkachemy Station.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/alkachemy-station-operacao.png" alt="Alkachemy Station em operação" />
+            <figcaption>Triagem em tempo real: retenção de células aptas (verde) e descarte automático (vermelho).</figcaption>
+          </figure>
+        </div>
+
+        <ul class="callout-list">
+          <li><strong>[01]</strong> Cobertura superior em policarbonato transparente</li>
+          <li><strong>[02]</strong> 48 baias independentes com estágio Buck-Boost</li>
+          <li><strong>[03]</strong> Console touch capacitivo IPS de 4,3"</li>
+          <li><strong>[04]</strong> Seletor de perfil / potenciômetro digital MCP4151</li>
+          <li><strong>[05]</strong> Atuadores solenoides de descarte automatizado</li>
+          <li><strong>[06]</strong> Gaveta selada para logística reversa</li>
+          <li><strong>[07]</strong> Bandeja interna com célula de carga HX711</li>
+        </ul>
+      </div>
+
+      <!-- Alkachemy Totem -->
+      <div class="product-block">
+        <div class="product-header">
+          <div>
+            <h3>Alkachemy Totem — Estação de Piso e Engajamento ESG</h3>
+            <p style="color: var(--text-muted); font-size: 0.9375rem;">64 baias multi-química com painel vertical de indicadores e cofre selado.</p>
+          </div>
+          <span class="badge">64 BAIAS // ALTO FLUXO</span>
+        </div>
+
+        <div class="visual-pair">
+          <figure>
+            <img src="assets/alkachemy-totem-diagrama.png" alt="Diagrama técnico Alkachemy Totem" />
+            <figcaption>Arquitetura vertical do Alkachemy Totem em acrílico estrutural.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/alkachemy-totem-operacao.png" alt="Alkachemy Totem em operação" />
+            <figcaption>Operação corporativa com exibição ao vivo de metas de CO₂e, ranking e certificação MTR.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="callout-list">
+          <li><strong>[01]</strong> Tela vertical touchscreen para KPIs ESG</li>
+          <li><strong>[02]</strong> Matriz multi-química de 64 baias com LEDs de status</li>
+          <li><strong>[03]</strong> Dial rotativo de ajuste de curva de pulso</li>
+          <li><strong>[04]</strong> Cofre selado de armazenamento de células esgotadas</li>
+          <li><strong>[05]</strong> Balança gravimétrica integrada de auditoria contínua</li>
+          <li><strong>[06]</strong> Módulo de telemetria CAN-Bus / IoT MQTT</li>
+        </ul>
+      </div>
+
+      <!-- Alkachemy Chemical 1000 -->
+      <div class="product-block">
+        <div class="product-header">
+          <div>
+            <h3>Alkachemy Chemical 1000 — Célula Industrial de Alta Densidade</h3>
+            <p style="color: var(--text-muted); font-size: 0.9375rem;">Rack 19" com 1.000 baias distribuídas em 20 gavetas modulares hot-swap para operação 24/7.</p>
+          </div>
+          <span class="badge">1.000 BAIAS // INDUSTRIAL</span>
+        </div>
+
+        <div class="visual-pair">
+          <figure>
+            <img src="assets/alkachemy-chemical1000-diagrama.png" alt="Diagrama técnico Alkachemy Chemical 1000" />
+            <figcaption>Identificação completa dos subsistemas do Rack Industrial Chemical 1000.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/alkachemy-chemical1000-operacao.png" alt="Alkachemy Chemical 1000 em operação" />
+            <figcaption>Regime contínuo fabril: manutenção hot-swap de gaveta sem parada das 950 baias ativas.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="callout-list">
+          <li><strong>[01]</strong> Controlador industrial ARM + IHM touchscreen CAN-Bus</li>
+          <li><strong>[02]</strong> Seletor rotativo e botão industrial de parada de emergência</li>
+          <li><strong>[03]</strong> 20 gavetas modulares <em>hot-swap</em> (50 baias por módulo)</li>
+          <li><strong>[04]</strong> Climatização ativa PID (&lt; 32 °C) + sensor de gás H₂</li>
+          <li><strong>[05]</strong> Bandeja de contenção em PEAD resistente a KOH</li>
+          <li><strong>[06]</strong> Reservatório acoplado para resíduos perigosos Classe I</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="operacao">
+      <span class="eyebrow">03 // Engenharia de Processo</span>
+      <h2>Funcionamento Detalhado da Operação</h2>
+      <p class="lead">
+        Subsistemas internos responsáveis pelo diagnóstico eletroquímico, segurança ignífuga, triagem gravimétrica e controle ambiental da plataforma.
+      </p>
+
+      <div class="ops-grid">
+        <div class="ops-card">
+          <img src="assets/op-pulso-assimetrico.png" alt="Ciclo de pulso assimétrico e despolarização" />
+          <div class="ops-body">
+            <h3>1. Pulso Assimétrico e Despolarização</h3>
+            <p>Medição Kelvin de 4 fios (<em>Sense &amp; Force</em>) lê a impedância interna (ESR) antes de aplicar ondas de pulso assimétrico e micro-pulsos de despolarização, dissolvendo cristais de óxido de zinco sem aquecimento.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/op-matriz-multiquimica.png" alt="Operação multi-química simultânea" />
+          <div class="ops-body">
+            <h3>2. Operação Multi-Química Simultânea</h3>
+            <p>Conversores Buck-Boost independentes aplicam perfis dedicados lado a lado: pulso em Alcalina (1,5V), ciclo <em>refresh</em> -ΔV em NiMH (1,2V), curva CC/CV em Li-Ion 18650 (4,20V) e corte em 3,65V para LiFePO4.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/op-gaveta-hotswap.png" alt="Gaveta modular hot-swap 50 baias" />
+          <div class="ops-body">
+            <h3>3. Gaveta Modular Hot-Swap (50 Baias)</h3>
+            <p>Equipadas com conectores <em>blind-mate</em> de potência e barramento CAN-Bus, divisórias antichama UL94 V-0, sensores térmicos NTC individuais e alçapões solenoides inferiores para ejeção de células reprovadas.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/op-protecao-termica.png" alt="Isolamento ignífugo UL94 V-0 e proteção CID" />
+          <div class="ops-body">
+            <h3>4. Isolamento Ignífugo e Proteção CID</h3>
+            <p>Em caso de anomalia térmica em células de lítio, o sensor NTC aciona o corte instantâneo em hardware via MOSFET e as barreiras UL94 V-0 impedem a propagação de calor às baias vizinhas.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/op-auditoria-gravimetrica.png" alt="Pesagem gravimétrica e disparo de MTR" />
+          <div class="ops-body">
+            <h3>5. Pesagem Gravimétrica e Disparo de MTR</h3>
+            <p>Células de carga em ponte de Wheatstone com amplificador HX711 monitoram o peso acumulado do reservatório de descarte. Ao atingir 80% da capacidade, o sistema emite automaticamente o MTR/SINIR para coleta.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/op-base-climatica.png" alt="Climatização PID e contenção química" />
+          <div class="ops-body">
+            <h3>6. Climatização PID e Contenção Química</h3>
+            <p>Exaustores gerenciados por PID mantêm a câmara abaixo de 32 °C, enquanto sensores de H₂, detectores de condutividade e bandeja em PEAD garantem contenção total contra vazamentos de KOH.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subsistemas">
+      <span class="eyebrow">04 // Módulos Eletrônicos e Mecânicos</span>
+      <h2>Referenciação Detalhada dos Subsistemas Internos</h2>
+      <p class="lead">
+        Detalhamento em nível de componente das placas de controle, baias universais, módulos de triagem e painéis de operação.
+      </p>
+
+      <div class="ops-grid">
+        <div class="ops-card">
+          <img src="assets/comp-pcb-4camadas.png" alt="PCB de Controle 4 Camadas" />
+          <div class="ops-body">
+            <h3>PCB Principal de 4 Camadas</h3>
+            <p>Integra MCU ESP32-S3, conversores ADC de 16 bits (ADS1115), estágio Buck-Boost bidirecional, potenciômetro digital MCP4151, proteção térmica NTC e MOSFET contra polaridade reversa.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/comp-baia-universal.png" alt="Baia Universal Multi-Química" />
+          <div class="ops-body">
+            <h3>Baia Universal Multi-Química</h3>
+            <p>Contatos de mola Kelvin de 4 fios, terminal banhado a ouro para células-botão, sensor de válvula CID, parede antichama UL94 V-0 e alçapão solenoide de rejeição.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/comp-triagem-pesagem.png" alt="Módulo de Triagem e Pesagem" />
+          <div class="ops-body">
+            <h3>Módulo de Triagem e Pesagem</h3>
+            <p>Comporta solenoide de descarte acoplada a reservatório selado sobre célula de carga Wheatstone, amplificador HX711 e sensor de gatilho em 80% de capacidade.</p>
+          </div>
+        </div>
+
+        <div class="ops-card">
+          <img src="assets/comp-painel-ihm.png" alt="Painel de Controle IHM" />
+          <div class="ops-body">
+            <h3>Console de Operação IHM</h3>
+            <p>Display capacitivo IPS de 4,3", encoder rotativo em alumínio usinado com anel indicador RGB, parada de emergência industrial e interface telemétrica MRV/MTR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quimicas">
+      <span class="eyebrow">05 // Compatibilidade Universal</span>
+      <h2>Matriz de Formatos Físicos e Protocolos Eletroquímicos</h2>
+      <p class="lead">
+        Suporte completo para células cilíndricas convencionais (<code>AAAA</code>, <code>AAA</code>, <code>AA</code>, <code>C</code>, <code>D</code>, <code>N</code>), cilíndricas de lítio (<code>14500</code>, <code>18650</code>, <code>21700</code>, <code>CR123A</code>), blocos (<code>9V</code>, <code>12V A23/A27</code>) e células-botão (<code>CR2032</code>, <code>LR44</code>, <code>SR626</code>).
+      </p>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Composição Química</th>
+              <th>Tensão Nominal</th>
+              <th>Protocolo Eletroquímico Executado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alcalina e Zinco-Carbono</strong></td>
+              <td>1,5V</td>
+              <td>Pulsos assimétricos de baixa corrente + ciclos de despolarização com corte em 1,58V e monitoramento térmico NTC.</td>
+            </tr>
+            <tr>
+              <td><strong>NiMH e NiCd (Recarregáveis)</strong></td>
+              <td>1,2V</td>
+              <td>Corrente constante (CC) com detecção de inflexão -ΔV, gradiente ΔT/Δt e ciclo de descarga <em>refresh</em> contra efeito memória.</td>
+            </tr>
+            <tr>
+              <td><strong>Íon-Lítio (Li-Ion / LiPo)</strong></td>
+              <td>3,6V – 3,7V</td>
+              <td>Perfil CC/CV com corte de precisão em 4,20V ± 0,03V e pré-carga lenta (<em>trickle</em>) para células abaixo de 2,9V.</td>
+            </tr>
+            <tr>
+              <td><strong>LiFePO4 (Lítio-Ferro-Fosfato)</strong></td>
+              <td>3,2V</td>
+              <td>Perfil dedicado CC/CV com limiar de corte em 3,65V para sensores solares e instrumentação médica.</td>
+            </tr>
+            <tr>
+              <td><strong>Lítio Primário (CR2032, Li-SOCl₂)</strong></td>
+              <td>3,0V – 3,6V</td>
+              <td><strong>Modo Exclusivo de Diagnóstico:</strong> Leitura de tensão/ESR para reuso direto ou descarte seguro, mantendo o circuito de carga 100% bloqueado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="esg">
+      <span class="eyebrow">06 // Governança &amp; Rastreabilidade</span>
+      <h2>Camada ESG e Motor de Telemetria MRV</h2>
+      <p class="lead">
+        Transmissão contínua via protocolos criptografados (MQTT/HTTPS e barramentos CAN-Bus/RS-485) para auditoria ambiental, social e regulatória.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Dimensão Ambiental (E)</h3>
+          <p>Apuração gravimétrica exata (em kg) de resíduos perigosos evitados via células de carga internas e cálculo da redução de emissões de CO₂e.</p>
+        </div>
+        <div class="card">
+          <h3>Dimensão Social (S)</h3>
+          <p>Programas internos de engajamento por departamento ou turno, com metas de devolução e reversão de parcela da economia para cooperativas homologadas.</p>
+        </div>
+        <div class="card">
+          <h3>Dimensão de Governança (G)</h3>
+          <p>Emissão automatizada de Manifestos de Transporte de Resíduos (MTR / SINIR), integração via API com SAP/ERP e relatórios no padrão GRI e ISE B3.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modelo">
+      <span class="eyebrow">07 // Estrutura B2B &amp; Enterprise</span>
+      <h2>Modelo Comercial (HaaS e Contratos Turn-Key)</h2>
+      <p class="lead">
+        Eliminação da barreira de imobilização de capital inicial (CapEx) por meio de contratos recorrentes autofinanciados pela própria redução na compra de insumos.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Assinatura HaaS</h3>
+          <p>Locação mensal por estação implantada (Mini, Station ou Totem — R$ 1.190/mês referência 48 baias), incluindo manutenção preventiva, suporte técnico e licenciamento da plataforma MRV.</p>
+        </div>
+        <div class="card">
+          <h3>Contrato Industrial Turn-Key</h3>
+          <p>Modalidade Enterprise de 24 a 36 meses para o Alkachemy Chemical 1000, gerando economia estimada entre R$ 35.000 e R$ 55.000/mês em grandes operações.</p>
+        </div>
+        <div class="card">
+          <h3>Logística Reversa Automatizada</h3>
+          <p>Acionamento automático do operador logístico licenciado ao atingir 80% da capacidade de descarte, garantindo emissão imediata do Certificado de Destinação Final (CDF).</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>ALKACHEMY</strong> — Desenvolvido por <strong>Laboratory of K</strong></p>
+    <p style="margin-top: 0.35rem;">Engenharia Aplicada à Economia Circular e Infraestrutura ESG.</p>
+  </footer>
+
+</body>
+</html>
